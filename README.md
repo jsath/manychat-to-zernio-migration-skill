@@ -87,6 +87,6 @@ examples/                             fictional inventory and Zernio read-back
 
 ## Credit and licence
 
-Built by Johann Sathianathen. MIT licence, see `LICENSE`.
+Built by Johann Sathianathen, co-founder of [Cyndra AI](https://www.cyndra.ai). MIT licence, see `LICENSE`.
 
 Not affiliated with ManyChat or Zernio. Check both products' current documentation before relying on any detail here.
