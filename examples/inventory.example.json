@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "tool": "manychat",
+    "captured_via": "browser",
+    "captured_at": "2026-01-15T09:00:00Z",
+    "account": {
+      "name": "Example Studio",
+      "username": "example.studio",
+      "timezone": "UTC",
+      "is_pro": true
+    },
+    "notes": [
+      "Fictional example. Every name, keyword, link and id here is made up."
+    ]
+  },
+  "tags": [
+    {
+      "id": 1001,
+      "name": "guide-clicked"
+    },
+    {
+      "id": 1002,
+      "name": "checklist-lead"
+    }
+  ],
+  "custom_fields": [
+    {
+      "id": 2001,
+      "name": "favourite_topic",
+      "type": "text",
+      "description": ""
+    }
+  ],
+  "bot_fields": [],
+  "growth_tools": [],
+  "flows": [
+    {
+      "id": "content-example-0001",
+      "name": "GUIDE comment to DM",
+      "status": "live",
+      "channel": "instagram",
+      "content_captured": true,
+      "trigger": {
+        "type": "comment",
+        "keywords": [
+          "GUIDE",
+          "guide",
+          "Guide"
+        ],
+        "match": "word",
+        "exclude_keywords": [],
+        "post": {
+          "scope": "all"
+        },
+        "public_replies": [
+          "Sent! Check your DMs",
+          "On its way to your DMs",
+          "Just messaged you"
+        ]
+      },
+      "steps": [
+        {
+          "type": "message",
+          "text": "Hi! Want the free planning guide?\n\nTap below and I will send it.",
+          "confirm": {
+            "kind": "button",
+            "title": "Send it"
+          }
+        },
+        {
+          "type": "message",
+          "text": "Here it is. Everything is on one page:",
+          "buttons": [
+            {
+              "title": "Get the guide",
+              "url": "https://example.com/guide?utm_source=instagram&utm_medium=dm&utm_campaign=guide"
+            }
+          ]
+        },
+        {
+          "type": "tag",
+          "tag": "guide-clicked",
+          "when": "on_link_click"
+        },
+        {
+          "type": "delay",
+          "minutes": 30
+        },
+        {
+          "type": "condition",
+          "if": "tag_absent",
+          "tag": "guide-clicked"
+        },
+        {
+          "type": "message",
+          "text": "Still want the guide? The link is in the message above."
+        }
+      ]
+    },
+    {
+      "id": "content-example-0002",
+      "name": "CHECKLIST on the launch reel",
+      "status": "live",
+      "channel": "instagram",
+      "content_captured": true,
+      "trigger": {
+        "type": "comment",
+        "keywords": [
+          "CHECKLIST"
+        ],
+        "match": "word",
+        "exclude_keywords": [],
+        "post": {
+          "scope": "single",
+          "permalink": "https://www.instagram.com/reel/EXAMPLE0001/",
+          "media_id": "17900000000000001"
+        },
+        "public_replies": [
+          "Check your DMs",
+          "Message sent"
+        ]
+      },
+      "steps": [
+        {
+          "type": "message",
+          "text": "Thanks for commenting. Want the launch checklist?",
+          "confirm": {
+            "kind": "quick_reply",
+            "title": "Yes please"
+          }
+        },
+        {
+          "type": "tag",
+          "tag": "checklist-lead",
+          "when": "on_confirm_tap"
+        },
+        {
+          "type": "question",
+          "text": "What is the best email to send updates to?",
+          "save_to": "email"
+        },
+        {
+          "type": "message",
+          "text": "Here you go:",
+          "buttons": [
+            {
+              "title": "Open the checklist",
+              "url": "https://example.com/checklist?utm_source=instagram&utm_medium=dm&utm_campaign=checklist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content-example-0003",
+      "name": "DM keyword PRICING",
+      "status": "live",
+      "channel": "instagram",
+      "content_captured": true,
+      "trigger": {
+        "type": "dm_keyword",
+        "keywords": [
+          "pricing",
+          "Pricing"
+        ],
+        "match": "exact",
+        "exclude_keywords": []
+      },
+      "steps": [
+        {
+          "type": "message",
+          "text": "Here is how pricing works:",
+          "buttons": [
+            {
+              "title": "See pricing",
+              "url": "https://example.com/pricing?utm_source=instagram&utm_medium=dm&utm_campaign=pricing"
+            }
+          ]
+        },
+        {
+          "type": "delay",
+          "minutes": 5
+        },
+        {
+          "type": "message",
+          "text": "Any questions about the plans? Just reply here."
+        }
+      ]
+    },
+    {
+      "id": "content-example-0004",
+      "name": "Welcome new followers",
+      "status": "live",
+      "channel": "instagram",
+      "content_captured": true,
+      "trigger": {
+        "type": "new_follower",
+        "keywords": []
+      },
+      "steps": [
+        {
+          "type": "message",
+          "text": "Welcome! Want the starter links?",
+          "confirm": {
+            "kind": "button",
+            "title": "Send the links"
+          }
+        }
+      ]
+    },
+    {
+      "id": "content-example-0005",
+      "name": "TikTok DM keyword guide",
+      "status": "live",
+      "channel": "tiktok",
+      "content_captured": true,
+      "trigger": {
+        "type": "dm_keyword",
+        "keywords": [
+          "guide"
+        ],
+        "match": "exact",
+        "exclude_keywords": []
+      },
+      "steps": [
+        {
+          "type": "message",
+          "text": "Here is the guide: https://example.com/guide?utm_source=tiktok&utm_medium=dm&utm_campaign=guide"
+        }
+      ]
+    },
+    {
+      "id": "content-example-0006",
+      "name": "OFFER (old draft)",
+      "status": "draft",
+      "channel": "instagram",
+      "content_captured": true,
+      "trigger": {
+        "type": "comment",
+        "keywords": [
+          "OFFER"
+        ],
+        "match": "word",
+        "exclude_keywords": [],
+        "post": {
+          "scope": "all"
+        },
+        "public_replies": [
+          "Sent!"
+        ]
+      },
+      "steps": [
+        {
+          "type": "message",
+          "text": "Here is the offer:",
+          "buttons": [
+            {
+              "title": "See the offer",
+              "url": "https://example.com/offer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

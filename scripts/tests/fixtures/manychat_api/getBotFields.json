@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "data": [
+    {
+      "id": 3001,
+      "name": "webinar_date",
+      "type": "date",
+      "description": "next session",
+      "value": "2026-02-01"
+    }
+  ]
+}

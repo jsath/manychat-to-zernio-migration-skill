@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "data": [
+    {
+      "id": 2001,
+      "name": "favourite_topic",
+      "type": "text",
+      "description": ""
+    }
+  ]
+}

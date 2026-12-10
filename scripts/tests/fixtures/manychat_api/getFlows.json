@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "data": {
+    "flows": [
+      {
+        "ns": "content-example-0001",
+        "name": "GUIDE comment to DM",
+        "folder_id": 5001
+      },
+      {
+        "ns": "content-example-0003",
+        "name": "DM keyword PRICING",
+        "folder_id": 0
+      }
+    ],
+    "folders": [
+      {
+        "id": 5001,
+        "name": "Lead magnets",
+        "parent_id": 0
+      }
+    ]
+  }
+}

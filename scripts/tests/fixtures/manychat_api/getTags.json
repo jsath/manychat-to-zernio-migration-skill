@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "data": [
+    {
+      "id": 1001,
+      "name": "guide-clicked"
+    },
+    {
+      "id": 1002,
+      "name": "checklist-lead"
+    }
+  ]
+}

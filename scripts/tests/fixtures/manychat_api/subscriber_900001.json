@@ -1,0 +1,33 @@
+{
+  "status": "success",
+  "data": {
+    "id": "900001",
+    "page_id": "100000000000001",
+    "first_name": "Alex",
+    "last_name": "Example",
+    "name": "Alex Example",
+    "ig_username": "alex.example",
+    "ig_id": 700001,
+    "email": "alex@example.com",
+    "phone": null,
+    "subscribed": "2026-01-02T10:00:00+00:00",
+    "last_interaction": "2026-01-10T10:00:00+00:00",
+    "optin_email": true,
+    "optin_phone": false,
+    "custom_fields": [
+      {
+        "id": 2001,
+        "name": "favourite_topic",
+        "type": "text",
+        "description": "",
+        "value": "planning"
+      }
+    ],
+    "tags": [
+      {
+        "id": 1001,
+        "name": "guide-clicked"
+      }
+    ]
+  }
+}

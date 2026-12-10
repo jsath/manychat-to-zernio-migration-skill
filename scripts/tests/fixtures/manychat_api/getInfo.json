@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "data": {
+    "id": 100000000000001,
+    "name": "Example Studio",
+    "category": "Education",
+    "avatar_link": "https://example.com/avatar.png",
+    "username": "example.studio",
+    "about": "",
+    "description": "",
+    "is_pro": true,
+    "timezone": "UTC"
+  }
+}

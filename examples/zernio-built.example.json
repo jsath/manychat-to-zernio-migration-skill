@@ -1,0 +1,194 @@
+{
+  "automations": [
+    {
+      "id": "bbbbbbbbbbbbbbbbbbbb0001",
+      "name": "GUIDE comment to DM",
+      "platform": "instagram",
+      "trigger": "comment",
+      "accountId": "aaaaaaaaaaaaaaaaaaaa0002",
+      "targetType": "post",
+      "keywords": [
+        "GUIDE",
+        "guide",
+        "Guide"
+      ],
+      "matchMode": "word",
+      "commentReply": "Sent! Check your DMs",
+      "commentReplyVariations": [
+        "On its way to your DMs",
+        "Just messaged you"
+      ],
+      "repeatPolicy": {
+        "mode": "once"
+      },
+      "linkTracking": true,
+      "clickTag": "guide-clicked",
+      "dmMessage": "Here it is. Everything is on one page:",
+      "buttons": [
+        {
+          "type": "url",
+          "title": "Get the guide",
+          "url": "https://example.com/guide?utm_source=instagram&utm_medium=dm&utm_campaign=guide"
+        }
+      ],
+      "publicReplyPolicy": "after_dm",
+      "audience": {
+        "tapToUnlock": true,
+        "whenUnknown": "send",
+        "followerStatus": "any"
+      },
+      "followGate": {
+        "message": "Hi! Want the free planning guide?\n\nTap below and I will send it.",
+        "buttonLabel": "Send it"
+      },
+      "alsoMatchInDms": false,
+      "isActive": false
+    },
+    {
+      "id": "bbbbbbbbbbbbbbbbbbbb0002",
+      "name": "CHECKLIST on the launch reel",
+      "platform": "instagram",
+      "trigger": "comment",
+      "accountId": "aaaaaaaaaaaaaaaaaaaa0002",
+      "platformPostId": "17900000000000001",
+      "targetType": "post",
+      "keywords": [
+        "CHECKLIST"
+      ],
+      "matchMode": "word",
+      "commentReply": "Check your DMs",
+      "commentReplyVariations": [
+        "Message sent"
+      ],
+      "repeatPolicy": {
+        "mode": "once"
+      },
+      "linkTracking": true,
+      "clickTag": "checklist-lead",
+      "dmMessage": "Here you go:",
+      "buttons": [
+        {
+          "type": "url",
+          "title": "Open the checklist",
+          "url": "https://example.com/checklist?utm_source=instagram&utm_medium=dm"
+        }
+      ],
+      "publicReplyPolicy": "after_dm",
+      "audience": {
+        "tapToUnlock": true,
+        "whenUnknown": "send",
+        "followerStatus": "any"
+      },
+      "followGate": {
+        "message": "Thanks for commenting. Want the launch checklist?",
+        "buttonLabel": "Yes please"
+      },
+      "alsoMatchInDms": false,
+      "isActive": false
+    }
+  ],
+  "workflows": [
+    {
+      "id": "cccccccccccccccccccc0001",
+      "name": "DM keyword PRICING",
+      "platform": "instagram",
+      "accountId": "aaaaaaaaaaaaaaaaaaaa0002",
+      "profileId": "aaaaaaaaaaaaaaaaaaaa0001",
+      "status": "draft",
+      "entryNodeId": "n_trigger",
+      "nodes": [
+        {
+          "id": "n_trigger",
+          "type": "trigger",
+          "config": {
+            "triggerType": "inbound_message",
+            "keywords": [
+              "pricing",
+              "Pricing"
+            ],
+            "matchType": "exact"
+          }
+        },
+        {
+          "id": "n_msg",
+          "type": "send_message",
+          "config": {
+            "messageType": "text",
+            "text": "Here is how pricing works:",
+            "buttons": [
+              {
+                "type": "url",
+                "title": "See pricing",
+                "url": "https://example.com/pricing?utm_source=instagram&utm_medium=dm&utm_campaign=pricing"
+              }
+            ]
+          }
+        },
+        {
+          "id": "n_end",
+          "type": "end",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "n_trigger",
+          "target": "n_msg"
+        },
+        {
+          "id": "e2",
+          "source": "n_msg",
+          "target": "n_end"
+        }
+      ]
+    },
+    {
+      "id": "cccccccccccccccccccc0002",
+      "name": "TikTok DM keyword guide",
+      "platform": "tiktok",
+      "accountId": "aaaaaaaaaaaaaaaaaaaa0003",
+      "profileId": "aaaaaaaaaaaaaaaaaaaa0001",
+      "status": "draft",
+      "entryNodeId": "n_trigger",
+      "nodes": [
+        {
+          "id": "n_trigger",
+          "type": "trigger",
+          "config": {
+            "triggerType": "inbound_message",
+            "keywords": [
+              "guide"
+            ],
+            "matchType": "exact"
+          }
+        },
+        {
+          "id": "n_msg",
+          "type": "send_message",
+          "config": {
+            "messageType": "text",
+            "text": "Here is the guide: https://example.com/guide?utm_source=tiktok&utm_medium=dm&utm_campaign=guide"
+          }
+        },
+        {
+          "id": "n_end",
+          "type": "end",
+          "config": {}
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "n_trigger",
+          "target": "n_msg"
+        },
+        {
+          "id": "e2",
+          "source": "n_msg",
+          "target": "n_end"
+        }
+      ]
+    }
+  ]
+}
